@@ -25,13 +25,21 @@ class APIKeyMiddleware(BaseHTTPMiddleware):
             "/api/openapi.json",
             "/docs",
             "/redoc",
-            "/openapi.json"
+            "/openapi.json",
+            "/api/admin/custom-code/active",
+            "/api/admin/notifications/public",
+            "/api/status"
         ]
         
         if not self.api_key:
             logger.warning("⚠️  API_KEY not set in environment variables!")
     
     async def dispatch(self, request: Request, call_next):
+
+        # 🚨 Allow preflight CORS (OPTIONS)
+        if request.method == "OPTIONS":
+            return await call_next(request)
+
         # Skip API key check for documentation endpoints
         if request.url.path in self.excluded_paths:
             return await call_next(request)

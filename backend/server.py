@@ -98,7 +98,9 @@ To get JWT token, call `POST /api/auth/login` with email and password.
 app.add_middleware(
     CORSMiddleware,
     allow_credentials=True,
-    allow_origins=["https://talenthub.bisgensolutions.com"],  # Allow all origins for development
+    allow_origins=["https://talenthub.bisgensolutions.com",
+        "http://localhost:3000",
+        "http://localhost:5173"],  # Allow all origins for development
     allow_methods=["*"],
     allow_headers=["*"],
 )
