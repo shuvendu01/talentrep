@@ -1,11 +1,8 @@
 import axios from 'axios';
 
 // Get API URL from environment or use current origin
-const API_URL = typeof window !== 'undefined' && window.location.origin 
-  ? window.location.origin 
-  : process.env.NEXT_PUBLIC_BACKEND_URL || 'https://talenthub-10.preview.emergentagent.com';
+const API_URL =  process.env.NEXT_PUBLIC_BACKEND_URL || 'https://talenthub-10.preview.emergentagent.com';
 
-// Get API Key from environment
 const API_KEY = process.env.NEXT_PUBLIC_API_KEY || 'talenthub-api-key-dev-2025-change-in-production';
 
 console.log('API URL:', API_URL);
