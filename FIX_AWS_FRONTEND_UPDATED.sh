@@ -174,9 +174,9 @@ fi
 echo ""
 
 echo "🚀 Step 11: Starting frontend service..."
-supervisorctl start frontend
+supervisorctl restart talenthub-frontend
 sleep 5
-supervisorctl status frontend
+supervisorctl status talenthub-frontend
 echo ""
 
 echo "🧪 Step 12: Testing frontend..."
@@ -212,5 +212,5 @@ echo ""
 echo "If issues persist:"
 echo "- Verify .env has correct values"
 echo "- Check logs: tail -100 /var/log/supervisor/frontend.err.log"
-echo "- Restart: sudo supervisorctl restart frontend"
+echo "- Restart: sudo supervisorctl restart talenthub-frontend"
 echo ""

@@ -16,7 +16,7 @@ fi
 
 # Set the project directory
 # Modify this if your project is in a different location
-PROJECT_DIR="/var/www/talenthub"
+PROJECT_DIR="."
 FRONTEND_DIR="$PROJECT_DIR/frontend"
 
 # Check if directory exists
@@ -137,9 +137,9 @@ fi
 echo ""
 
 echo "🚀 Step 10: Starting frontend service..."
-supervisorctl start frontend
+supervisorctl restart talenthub-frontend
 sleep 5
-supervisorctl status frontend
+supervisorctl status talenthub-frontend
 echo ""
 
 echo "🧪 Step 11: Testing frontend..."
