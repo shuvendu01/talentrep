@@ -1,5 +1,5 @@
+import "../globals.css";
 import { Inter } from 'next/font/google'
-import './globals.css'
 import NotificationBanner from '@/components/NotificationBanner'
 import CustomCodeLoader from '@/components/CustomCodeLoader'
 
